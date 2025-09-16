@@ -1,14 +1,19 @@
-import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import ItemListContainer from './components/ItemListContainer';
-import './App.css';
+import ItemDetailContainer from './components/ItemDetailContainer';
 
 function App() {
   return (
-    <div className="App">
+    <BrowserRouter>
       <NavBar />
-      <ItemListContainer greeting="¡Bienvenidos a nuestra tienda en línea!" />
-    </div>
+      <Routes>
+        <Route path="/" element={<ItemListContainer greeting="¡Bienvenido!" />} />
+        <Route path="/category/:categoryId" element={<ItemListContainer greeting="Libros Disponibles" />} />
+        <Route path="/item/:itemId" element={<ItemDetailContainer />} />
+        <Route path="*" element={<h1>404 NOT FOUND</h1>} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

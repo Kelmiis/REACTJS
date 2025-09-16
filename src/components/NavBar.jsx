@@ -1,17 +1,20 @@
-import React from 'react';
-import CartWidget from './CartWidget'; 
+import { Link, NavLink } from 'react-router-dom';
+import CartWidget from './CartWidget';
+import './NavBar.css';
 
 const NavBar = () => {
   return (
-    <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem', backgroundColor: '#f8f9fa' }}>
+    <nav>
+      <Link to="/">
+        <h3>Mi Tienda de Libros</h3>
+      </Link>
       <div>
-        <h1 style={{ margin: 0 }}>Mi Tienda de Libros</h1> 
+        <NavLink to="/category/Comedia" className={({isActive}) => isActive ? 'ActiveOption' : 'Option'}>Comedia</NavLink>
+        <NavLink to="/category/Terror" className={({isActive}) => isActive ? 'ActiveOption' : 'Option'}>Terror</NavLink>
+        <NavLink to="/category/Romance" className={({isActive}) => isActive ? 'ActiveOption' : 'Option'}>Romance</NavLink>
+        <NavLink to="/category/Historia" className={({isActive}) => isActive ? 'ActiveOption' : 'Option'}>Historia</NavLink>
       </div>
-      <ul style={{ listStyle: 'none', display: 'flex', gap: '20px', margin: 0 }}>
-        <li><a href="#">ESTANTERÍA 1</a></li>
-        <li><a href="#">ESTANTERÍA 2</a></li>
-      </ul>
-      <CartWidget /> 
+      <CartWidget />
     </nav>
   );
 };
