@@ -1,8 +1,7 @@
-// src/components/Cart.jsx
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
-import './Cart.css'; // Ahora este archivo sí existe
+import './Cart.css'; 
 
 const Cart = () => {
   const { cart, clearCart, totalQuantity, total } = useContext(CartContext);
@@ -10,7 +9,7 @@ const Cart = () => {
   if (totalQuantity === 0) {
     return (
       <div className="Cart-empty">
-        <h1>No hay items en el carrito</h1>
+        <h1>No hay libros en el carrito</h1>
         <Link to='/' className="Option">Ver Productos</Link>
       </div>
     );
@@ -18,7 +17,6 @@ const Cart = () => {
 
   return (
     <div className="CartPage">
-      {/* --- COLUMNA IZQUIERDA --- */}
       <div className="CartItemsList">
         {cart.map(p => (
           <div key={p.id} className="CartItem">
@@ -33,7 +31,6 @@ const Cart = () => {
         ))}
       </div>
 
-      {/* --- COLUMNA DERECHA --- */}
       <div className="CartSummary">
         <h2>Resumen de Compra</h2>
         <div className="CartSummary-total">

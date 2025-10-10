@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 const Item = ({ id, name, image, price }) => {
   return (
     <article className="Item">
-      <div className="Item-image-container"> {/* <-- Este div es crucial */}
+      <div className="Item-image-container"> 
         <img src={image} alt={name} className="Item-img" />
       </div>
 

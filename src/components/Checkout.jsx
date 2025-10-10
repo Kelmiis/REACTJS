@@ -53,7 +53,7 @@ const Checkout = () => {
         alert('Hay productos que están fuera de stock.');
       }
     } catch (error) {
-      console.error("ERROR DETECTADO al crear la orden:", error);
+      console.error("Error detectado al crear la orden:", error);
     } finally {
       setLoading(false);
     }
