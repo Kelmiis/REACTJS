@@ -31,3 +31,32 @@ nav h3 {
   font-size: 1.5rem;
   color: #0056b3;
 }
+
+.CartWidget {
+  position: relative; 
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.CartIcon {
+  width: 32px;
+  height: 32px;
+  filter: invert(0.3); 
+}
+
+.CartBadge {
+  position: absolute;
+  top: -5px;     
+  right: -10px;    
+  background-color: #007bff; 
+  color: white;
+  border-radius: 50%;
+  padding: 3px 7px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.navbar-logo {
+  height: 40px; 
+  width: auto;  
+}

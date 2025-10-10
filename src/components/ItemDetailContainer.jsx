@@ -1,30 +1,43 @@
-import { useState, useEffect } from 'react';
-import { getProductById } from '../data/products';
-import ItemDetail from './ItemDetail';
-import { useParams } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { getDoc, doc } from "firebase/firestore";
+import { db } from '../services/firebase/firebaseConfig';
+import ItemDetail from "./ItemDetail";
+import { useParams } from "react-router-dom";
 
 const ItemDetailContainer = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  // Usamos useParams para obtener el ID del producto de la URL
   const { itemId } = useParams();
 
   useEffect(() => {
     setLoading(true);
-    getProductById(itemId)
-      .then(res => setProduct(res))
-      .catch(err => console.error(err))
-      .finally(() => setLoading(false));
+    const docRef = doc(db, 'products', itemId);
+
+    getDoc(docRef)
+      .then(response => {
+        if (response.exists()) {
+          const data = response.data();
+          const productAdapted = { id: response.id, ...data };
+          setProduct(productAdapted);
+        } else {
+          console.log('El documento no existe');
+        }
+      })
+      .catch(error => {
+        console.error(error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, [itemId]);
 
   if (loading) {
-    return <h1>Cargando Libros</h1>;
+    return <h1>Cargando...</h1>;
   }
 
   return (
     <div>
-      <ItemDetail {...product} />
+      {product ? <ItemDetail {...product} /> : <h1>El producto no existe</h1>}
     </div>
   );
 };

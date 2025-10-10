@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
-import { getProducts } from '../data/products';
-import ItemList from './ItemList';
-import { useParams } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import { getDocs, collection, query, where } from "firebase/firestore";
+import { db } from '../services/firebase/firebaseConfig'; 
+import ItemList from "./ItemList";
+import { useParams } from "react-router-dom";
 
 const ItemListContainer = ({ greeting }) => {
   const [products, setProducts] = useState([]);
@@ -12,21 +13,35 @@ const ItemListContainer = ({ greeting }) => {
   useEffect(() => {
     setLoading(true);
 
-    getProducts(categoryId)
-      .then(res => setProducts(res))
-      .catch(err => console.error(err))
-      .finally(() => setLoading(false));
+    const collectionRef = categoryId 
+      ? query(collection(db, 'products'), where('category', '==', categoryId))
+      : collection(db, 'products');
 
+    getDocs(collectionRef)
+      .then(response => {
+        const productsAdapted = response.docs.map(doc => {
+          const data = doc.data();
+          return { id: doc.id, ...data };
+        });
+        setProducts(productsAdapted);
+      })
+      .catch(error => {
+        console.error("Error fetching products: ", error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+      
   }, [categoryId]);
 
-  if (loading) {
-    return <h1>Cargando Libros</h1>;
+  if(loading) {
+    return <h1>Cargando productos...</h1>;
   }
 
   return (
     <div>
-      <h1>{greeting}</h1>
-      <ItemList products={products} />
+        <h1>{greeting}</h1>
+        <ItemList products={products} />
     </div>
   );
 };
