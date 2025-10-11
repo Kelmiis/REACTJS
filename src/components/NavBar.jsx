@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
-import CartWidget from './CartWidget';
-import './NavBar.css';
-import logo from '../assets/logo.jpg';
+import CartWidget from '../CartWidget';
+import '../NavBar.css';
+import logo from './assets/logo.jpg';
 
 const NavBar = () => {
   return (
