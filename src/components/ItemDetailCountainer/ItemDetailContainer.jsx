@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getDoc, doc } from "firebase/firestore";
-import { db } from '../services/firebase/firebaseConfig';
-import ItemDetail from "./ItemDetail";
+import { db } from '../../services/firebase/firebaseConfig';
+import ItemDetail from "../ItemDetail/ItemDetail";
 import { useParams } from "react-router-dom";
 
 const ItemDetailContainer = () => {

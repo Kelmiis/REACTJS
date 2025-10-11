@@ -1,7 +1,7 @@
 import { useState, useContext } from 'react';
 import { Link } from 'react-router-dom';
-import ItemCount from './ItemCount';
-import { CartContext } from '../context/CartContext';
+import ItemCount from '../ItemCount/ItemCount';
+import { CartContext } from '../../context/CartContext';
 import './ItemDetail.css';
 
 const ItemDetail = ({ id, name, image, category, description, price, stock }) => {

@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { CartContext } from '../context/CartContext';
-import cartIcon from '../assets/cart.svg';
+import { CartContext } from '../../context/CartContext';
+import cartIcon from '../../assets/cart.svg';
 
 const CartWidget = () => {
   const { totalQuantity } = useContext(CartContext);

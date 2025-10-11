@@ -1,9 +1,9 @@
 import { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import { collection, getDocs, query, where, documentId, writeBatch, addDoc } from "firebase/firestore";
-import { db } from '../services/firebase/firebaseConfig';
-import { CartContext } from '../context/CartContext';
-import CheckoutForm from './CheckoutForm';
+import { db } from '../../services/firebase/firebaseConfig';
+import { CartContext } from '../../context/CartContext';
+import CheckoutForm from '../CheckoutForm/CheckoutForm';
 import './Checkout.css';
 
 const Checkout = () => {
